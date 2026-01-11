@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎊 Chúc Tết 2026 - Lời chúc từ Nhiệm 🎊</title>
+    <meta name="description"
+        content="Lời chúc Tết 2026 An Khang Thịnh Vượng, Vạn Sự Như Ý - Chúc mừng năm mới Bính Ngọ">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Playfair+Display:wght@700;900&family=Noto+Serif:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Sound Toggle Button -->
+    <button id="soundToggle" class="sound-toggle" aria-label="Bật/Tắt âm thanh">
+        <span class="sound-icon sound-on">🔊</span>
+        <span class="sound-icon sound-off" style="display: none;">🔇</span>
+    </button>
+
+    <!-- ============================================ -->
+    <!-- PAGE 1: CINEMATIC INTRO (TẾT VIỆT) -->
+    <!-- ============================================ -->
+    <div id="page1" class="page active">
+        <!-- Layer 1: Background Static Image -->
+        <div class="fireworks-bg"></div>
+
+        <!-- Layer 2: Canvas Fireworks (High Performance) -->
+        <canvas id="fireworksCanvas"></canvas>
+
+        <!-- Layer 3: Decor Elements (Mid-ground) -->
+        <!-- Hoa Mai (Left) -->
+        <div class="intro-decor decor-left">
+            <img src="lion-left.png" alt="Hoa Mai" class="floating-img">
+        </div>
+
+        <!-- Hoa Đào/Lân (Right) -->
+        <div class="intro-decor decor-right">
+            <img src="lion-right.png" alt="Hoa Đào" class="floating-img">
+        </div>
+
+        <!-- Layer 4: Calligraphy Text (Foreground) -->
+        <div class="intro-content">
+            <div class="calligraphy-container">
+                <h1 id="introText" class="calligraphy-text">Chúc Mừng Năm Mới</h1>
+            </div>
+
+            <button id="startBtn" class="cta-button cinematic-btn">
+                <span class="button-text">Khai Xuân 2026</span>
+                <span class="button-glow"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PAGE 2: PROFESSIONAL GREETING PAGE -->
+    <!-- ============================================ -->
+    <div id="page2" class="page">
+        <div class="fireworks-bg-2"></div>
+
+        <!-- Main Content Wrapper -->
+        <div class="page2-content">
+
+            <!-- Header Section -->
+            <header class="page2-header">
+                <h1 class="celebration-title">🎆 Chúc Mừng Năm Mới 2026 🎆</h1>
+                <p class="subtitle"
+                    style="font-size: 2.2rem; margin-top: 10px; color: #ffeb3b; text-shadow: 2px 2px 4px #d32f2f;">
+                    Mã Đáo Thành Công
+                </p>
+            </header>
+
+            <!-- Center Stage: Horse - Card - Lion -->
+            <div class="stage-container">
+
+                <!-- Left: Majestic Horse -->
+                <div class="mascot-container horse-container">
+                    <img src="p2-horse.png" alt="Ngựa Bính Ngọ" class="mascot-img horse-img">
+                </div>
+
+                <!-- Center: Wishes Card -->
+                <div class="wishes-card glass-effect" id="wishesCard">
+                    <div class="card-inner">
+                        <div class="card-header">
+                            <!-- Inner Title - Smaller to avoid conflict -->
+                            <h2 class="card-title">✨ Lời Chúc Năm Mới ✨</h2>
+                        </div>
+                        <div class="card-body">
+                            <p class="greeting-intro">Thân gửi bạn và gia đình,</p>
+                            <p class="greeting-text">
+                                Nhân dịp Xuân Bính Ngọ 2026 đang về, xin kính chúc bạn và gia đình một năm mới
+                                <strong>An Khang Thịnh Vượng - Vạn Sự Như Ý</strong>.
+                            </p>
+                            <p class="greeting-text">
+                                Chúc cho vó ngựa Bính Ngọ mang theo thật nhiều may mắn, tài lộc và thành công,
+                                giúp bạn bứt phá mạnh mẽ trên con đường học tập, sự nghiệp và cuộc sống.
+                                Mong rằng năm mới sẽ là hành trình tràn đầy năng lượng tích cực, tinh thần luôn vững
+                                vàng,
+                                ý chí luôn kiên định để vượt qua mọi thử thách phía trước.
+                            </p>
+                            <p class="greeting-text">
+                                Chúc mỗi ngày trôi qua đều có niềm vui nhỏ bé nhưng trọn vẹn, gia đình luôn ấm êm, sum
+                                vầy,
+                                tiếng cười rộn ràng bên mâm cơm đầu năm. Cầu mong sức khỏe dồi dào, bình an theo suốt
+                                bốn mùa,
+                                để mỗi bước đi trong năm Bính Ngọ đều là một bước tiến gần hơn đến hạnh phúc và thành
+                                công bền vững.
+                            </p>
+                            <div class="signature-block">
+                                <p class="greeting-signature">Happy New Year! 🧧</p>
+                                <p class="signature-name">Hoàng Nhiệm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Playful Lion -->
+                <div class="mascot-container lion-container">
+                    <img src="p2-lion.png" alt="Lân Sư Rồng" class="mascot-img lion-img-p2">
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Falling Flowers Container -->
+        <div id="p2-flower-rain"></div>
+
+        <!-- Fireworks particles -->
+        <div class="fireworks-particles" id="fireworksParticles"></div>
+    </div>
+
+    <!-- Audio Elements -->
+    <!-- NEW: Main Background Music -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://storage.aisongmaker.io/audio/0c896709-ce36-4fba-acb6-14b0cef492d7.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="drumHit" preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/drum-roll-2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="drumFinal" preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/drum-snare-01.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="fireworksSound" preload="auto">
+        <source src="https://www.soundjay.com/explosion/sounds/explosion-01.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="fireworksBg" loop preload="auto">
+        <source src="https://www.soundjay.com/explosion/sounds/explosion-02.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

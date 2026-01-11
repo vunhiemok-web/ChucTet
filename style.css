@@ -1,0 +1,858 @@
+/* ============================================
+   🎊 WEBSITE CHÚC TẾT 2026 - PROFESSIONAL DESIGN
+   ============================================ */
+
+/* ==================== RESET & BASE ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Crimson Text', 'Noto Serif', serif;
+    background: url('background.png') center center / cover no-repeat fixed;
+    position: relative;
+    color: #fff;
+}
+
+/* Overlay để giảm độ sáng background (optional) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ==================== SOUND TOGGLE BUTTON ==================== */
+.sound-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid #ffd700;
+    background: rgba(139, 0, 0, 0.8);
+    cursor: pointer;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.sound-toggle:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 25px rgba(255, 215, 0, 0.4);
+}
+
+/* ==================== PAGES (ONLY ONE VISIBLE AT A TIME) ==================== */
+/* ==================== PAGES (TRANSITIONS) ==================== */
+.page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: none;
+    overflow: hidden;
+}
+
+.page.active {
+    display: block;
+    /* Default state, specific transitions controlled by JS adding classes */
+}
+
+/* Professional Transition Effects */
+.page-exit-anim {
+    animation: zoomOutFade 1s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+.page-enter-anim {
+    display: block;
+    animation: zoomInFade 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes zoomOutFade {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+        filter: blur(10px);
+    }
+}
+
+@keyframes zoomInFade {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+        filter: blur(5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+/* ==================== FIREWORKS BACKGROUND ==================== */
+/* ==================== BACKGROUNDS ==================== */
+/* Page 1 Background: New Image V2 */
+.fireworks-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('page1-bg-v2.png') center center / cover no-repeat;
+    z-index: 1;
+}
+
+/* Page 2 Overlay: Keeps original body background visible with sparkles */
+.fireworks-bg-2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.15) 1px, transparent 1px),
+        radial-gradient(circle at 80% 50%, rgba(255, 107, 107, 0.15) 1px, transparent 1px),
+        radial-gradient(circle at 40% 70%, rgba(255, 215, 0, 0.12) 1px, transparent 1px),
+        radial-gradient(circle at 60% 20%, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 200px 200px, 250px 250px, 300px 300px, 180px 180px;
+    animation: fireworksMove 20s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes fireworksMove {
+    0% {
+        background-position: 0 0, 0 0, 0 0, 0 0;
+    }
+
+    100% {
+        background-position: 200px 200px, -250px -250px, 300px -300px, -180px 180px;
+    }
+}
+
+/* ==================== PAGE 1: CINEMATIC INTRO ==================== */
+#fireworksCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    /* Layer 2 */
+    pointer-events: none;
+}
+
+/* --- Decor Elements (Layer 3) --- */
+.intro-decor {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+    z-index: 5;
+    transition: all 0.5s ease;
+}
+
+.decor-left {
+    left: 5%;
+    animation: floatLeft 6s ease-in-out infinite;
+}
+
+.decor-right {
+    right: 5%;
+    animation: floatRight 6s ease-in-out infinite 0.5s;
+}
+
+.floating-img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes floatLeft {
+
+    0%,
+    100% {
+        transform: translateY(-50%) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-55%) rotate(2deg);
+    }
+}
+
+@keyframes floatRight {
+
+    0%,
+    100% {
+        transform: translateY(-50%) rotate(2deg);
+    }
+
+    50% {
+        transform: translateY(-45%) rotate(-2deg);
+    }
+}
+
+/* --- Calligraphy Text (Layer 4) --- */
+.intro-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    text-align: center;
+    width: 80%;
+}
+
+.calligraphy-text {
+    font-family: 'Playfair Display', 'Noto Serif', serif;
+    /* Fallback to serif if no calligraphy font */
+    font-size: 4rem;
+    font-weight: 900;
+    color: transparent;
+    background: linear-gradient(to bottom, #ffd700, #ff8c00, #ffd700);
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 69, 0, 0.4);
+    animation: textGlowPulse 3s infinite alternate;
+    margin-bottom: 40px;
+    white-space: nowrap;
+}
+
+@keyframes textGlowPulse {
+    0% {
+        filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+        transform: scale(1);
+    }
+
+    100% {
+        filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+        transform: scale(1.02);
+    }
+}
+
+/* --- Cinematic Button --- */
+.cinematic-btn {
+    background: linear-gradient(45deg, #8b0000, #d32f2f);
+    border: 2px solid #ffd700;
+    padding: 15px 50px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    color: #ffd700;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.cinematic-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+    background: linear-gradient(45deg, #a00000, #ff4500);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .calligraphy-text {
+        font-size: 2.5rem;
+        white-space: normal;
+    }
+
+    .intro-decor {
+        width: 150px;
+        opacity: 0.8;
+    }
+
+    .decor-left {
+        left: -20px;
+    }
+
+    .decor-right {
+        right: -20px;
+    }
+}
+
+/* ==================== PAGE 1: WELCOME ==================== */
+.lion {
+    position: absolute;
+    z-index: 10;
+}
+
+.lion-left {
+    left: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: lionDanceLeft 3s ease-in-out infinite;
+}
+
+.lion-right {
+    right: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: lionDanceRight 3s ease-in-out infinite 0.5s;
+}
+
+/* ==================== FALLING FLOWERS ANIMATION ==================== */
+#p2-flower-rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 12;
+    /* Above card background but below text if needed, or just generally overlay */
+    overflow: hidden;
+}
+
+.flower {
+    position: absolute;
+    top: -50px;
+    background-size: cover;
+    border-radius: 50%;
+    opacity: 0.8;
+    z-index: 15;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        top: -10%;
+        transform: translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        top: 110%;
+        transform: translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Refine Card Text for "Youthful" vibe */
+.card-header {
+    border-bottom: 2px dashed rgba(255, 215, 0, 0.5);
+    /* Dashed line fits playful vibe better */
+}
+
+.card-title {
+    font-family: 'Playfair Display', serif;
+    /* Keep elegant */
+    color: #ffeb3b;
+    /* Brighter yellow */
+    text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.5);
+}
+
+.greeting-text {
+    line-height: 1.6;
+    /* Tighter line height for long text */
+    color: #fff;
+    font-size: 1.1rem;
+    /* Readable size */
+    text-align: justify;
+    /* Justify alignment for blocks */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    margin-bottom: 15px;
+}
+
+.greeting-text strong {
+    color: #ffeb3b;
+    font-size: 1.3rem;
+}
+
+.lion-img {
+    width: 350px;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes lionDanceLeft {
+
+    0%,
+    100% {
+        transform: translateY(-50%) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-55%) rotate(5deg);
+    }
+}
+
+@keyframes lionDanceRight {
+
+    0%,
+    100% {
+        transform: translateY(-50%) rotate(5deg);
+    }
+
+    50% {
+        transform: translateY(-55%) rotate(-5deg);
+    }
+}
+
+.center-content {
+    position: relative;
+    z-index: 20;
+    text-align: center;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow:
+        0 0 20px rgba(255, 215, 0, 0.8),
+        0 0 40px rgba(255, 215, 0, 0.5),
+        4px 4px 10px rgba(0, 0, 0, 0.7);
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.title-line {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.title-name {
+    font-size: 5rem;
+    background: linear-gradient(45deg, #ffd700, #ffed4e, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.cta-button {
+    position: relative;
+    padding: 20px 50px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #8B0000;
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    border: 3px solid #ff6b6b;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+    overflow: hidden;
+}
+
+.cta-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 50px rgba(255, 215, 0, 0.7);
+}
+
+.button-text {
+    position: relative;
+    z-index: 2;
+}
+
+.button-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    animation: glowSlide 2s linear infinite;
+}
+
+@keyframes glowSlide {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* ==================== PAGE 2: PROFESSIONAL GREETING PAGE ==================== */
+.page2-header {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 30;
+    animation: headerZoom 1.5s ease;
+}
+
+@keyframes headerZoom {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+.celebration-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow:
+        0 0 30px rgba(255, 215, 0, 1),
+        0 0 60px rgba(255, 107, 107, 0.8),
+        4px 4px 15px rgba(0, 0, 0, 0.8);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #ffed4e;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+/* ==================== FLYING DRAGON ==================== */
+/* ==================== PAGE 2: REDESIGN LAYOUT ==================== */
+.page2-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 18vh;
+    /* Significantly lowered to clear background text */
+    z-index: 20;
+}
+
+
+.stage-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 95%;
+    max-width: 1600px;
+    margin-top: 30px;
+    position: relative;
+}
+
+/* ==================== CENTER CARD (GLASSMORPHISM) ==================== */
+.wishes-card.glass-effect {
+    background: rgba(139, 0, 0, 0.6);
+    /* Darker for better contrast */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 215, 0, 0.6);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.4),
+        inset 0 0 50px rgba(255, 215, 0, 0.1);
+    padding: 10px;
+    border-radius: 20px;
+    opacity: 0;
+    animation: cardEntrance 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s forwards;
+    z-index: 10;
+    width: 60%;
+    /* Wider to fit more text comfortaby */
+    max-width: 900px;
+    margin: 0 20px;
+}
+
+.card-inner {
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 15px;
+    padding: 40px;
+    /* Moar padding */
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Ensure emojis render correctly */
+.greeting-text,
+.card-title,
+.greeting-signature {
+    font-family: 'Playfair Display', 'Segoe UI Emoji', 'Noto Color Emoji', serif;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==================== MASCOTS (Horse & Lion) ==================== */
+.mascot-container {
+    width: 30%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 15;
+}
+
+.mascot-img {
+    max-width: 100%;
+    height: auto;
+    /* Blend mode to remove white background -> make it transparent on dark bg */
+    mix-blend-mode: multiply;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+}
+
+/* Special Styling for Horse */
+.horse-container {
+    justify-content: flex-end;
+}
+
+.horse-img {
+    width: 450px;
+    /* Animation: Galloping / Rearing */
+    animation: horseGallop 6s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+@keyframes horseGallop {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: translateY(-10px) rotate(-2deg) scale(1.02);
+    }
+
+    50% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    75% {
+        transform: translateY(-5px) rotate(1deg) scale(1.01);
+    }
+}
+
+/* Special Styling for Lion */
+.lion-container {
+    justify-content: flex-start;
+}
+
+.lion-img-p2 {
+    width: 400px;
+    /* Animation: Bouncing / Dancing */
+    animation: lionBounce 3s ease-in-out infinite;
+}
+
+@keyframes lionBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-30px) scale(1.05);
+    }
+}
+
+/* ==================== TEXT & SIGNATURE ==================== */
+.signature-block {
+    text-align: right;
+    margin-top: 30px;
+    border-top: 1px solid rgba(255, 237, 78, 0.3);
+    padding-top: 15px;
+}
+
+.signature-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #ffd700;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    margin-top: 5px;
+}
+
+/* ==================== FIREWORKS PARTICLES ==================== */
+.fireworks-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 1200px) {
+    .stage-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .horse-img {
+        width: 350px;
+    }
+
+    .lion-img-p2 {
+        width: 300px;
+    }
+
+    .wishes-card.glass-effect {
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .stage-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .mascot-container {
+        width: 100%;
+        justify-content: center;
+        order: 2;
+        /* Move mascots below card on tablets if needed, or keep alongside */
+    }
+
+    .horse-container {
+        order: 1;
+    }
+
+    .wishes-card.glass-effect {
+        width: 80%;
+        order: 2;
+        margin-bottom: 20px;
+    }
+
+    .lion-container {
+        order: 3;
+    }
+
+    .horse-img {
+        width: 300px;
+    }
+
+    .lion-img-p2 {
+        width: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .lion-img {
+        width: 120px;
+    }
+
+    .title-line {
+        font-size: 1.8rem;
+    }
+
+    .title-name {
+        font-size: 3.5rem;
+    }
+
+    .cta-button {
+        padding: 15px 35px;
+        font-size: 1.4rem;
+    }
+
+    .page2-header {
+        top: 20px;
+    }
+
+    .celebration-title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .page2-content {
+        padding-top: 20px;
+        justify-content: center;
+    }
+
+    .wishes-card.glass-effect {
+        width: 90%;
+        padding: 15px;
+        margin: 10px 0;
+    }
+
+    .card-inner {
+        padding: 20px;
+    }
+
+    .card-title {
+        font-size: 1.8rem;
+    }
+
+    .greeting-text {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    /* Adjust mascots for mobile */
+    .horse-img {
+        width: 200px;
+    }
+
+    .lion-img-p2 {
+        width: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sound-toggle {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
